@@ -1,0 +1,23 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Читатели{% endblock %}
+
+{% block content %}
+    <h2>Список читателей</h2>
+    <a href="{% url 'reader_create' %}">➕ Добавить читателя</a>
+    <hr>
+    {% for reader in readers %}
+        <div>
+            <strong>{{ reader.last_name }} {{ reader.first_name }}</strong>
+            <br>Email: {{ reader.email }}
+            <br>Статус: {% if reader.is_active %}Активен{% else %}Заблокирован{% endif %}
+            <br>
+            <a href="{% url 'reader_detail' reader.id %}">📖 Подробнее</a>
+            <a href="{% url 'reader_update' reader.id %}">✏️ Редактировать</a>
+            <a href="{% url 'reader_delete' reader.id %}" style="color: red;">🗑️ Удалить</a>
+            <hr>
+        </div>
+    {% empty %}
+        <p>Читатели не найдены.</p>
+    {% endfor %}
+{% endblock %}

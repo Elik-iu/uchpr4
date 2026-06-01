@@ -1,0 +1,22 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ publisher.name }}{% endblock %}
+
+{% block content %}
+    <h2>{{ publisher.name }}</h2>
+    <p><strong>Адрес:</strong> {{ publisher.address|default:"не указан" }}</p>
+    <p><strong>Телефон:</strong> {{ publisher.phone|default:"не указан" }}</p>
+    <p><strong>Email:</strong> {{ publisher.email|default:"не указан" }}</p>
+    
+    <h3>Книги этого издательства:</h3>
+    {% for book in publisher.book_set.all %}
+        <div><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a> — {{ book.author.name }}</div>
+    {% empty %}
+        <p>У этого издательства пока нет книг.</p>
+    {% endfor %}
+    
+    <hr>
+    <a href="{% url 'publisher_update' publisher.id %}">✏️ Редактировать</a>
+    <a href="{% url 'publisher_delete' publisher.id %}" style="color: red;">🗑️ Удалить</a>
+    <br><a href="{% url 'publisher_list' %}">← Назад к списку издательств</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Удаление выдачи{% endblock %}
+
+{% block content %}
+    <h2>Удаление записи о выдаче</h2>
+    <p>Книга: {{ borrow.book.title }}</p>
+    <p>Читатель: {{ borrow.reader.last_name }} {{ borrow.reader.first_name }}</p>
+    <p>Вы уверены, что хотите удалить эту запись?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Да, удалить</button>
+        <a href="{% url 'borrow_list' %}">Отмена</a>
+    </form>
+{% endblock %}

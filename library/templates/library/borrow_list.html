@@ -1,0 +1,25 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Выдачи книг{% endblock %}
+
+{% block content %}
+    <h2>Список выдач книг</h2>
+    <a href="{% url 'borrow_create' %}">➕ Добавить выдачу</a>
+    <hr>
+    {% for borrow in borrows %}
+        <div>
+            <strong>{{ borrow.book.title }}</strong>
+            <br>Читатель: {{ borrow.reader.last_name }} {{ borrow.reader.first_name }}
+            <br>Дата выдачи: {{ borrow.borrow_date|date:"d.m.Y" }}
+            <br>Срок возврата: {{ borrow.due_date|date:"d.m.Y" }}
+            <br>Статус: {% if borrow.is_returned %}✅ Возвращена{% else %}❌ Не возвращена{% endif %}
+            <br>
+            <a href="{% url 'borrow_detail' borrow.id %}">📖 Подробнее</a>
+            <a href="{% url 'borrow_update' borrow.id %}">✏️ Редактировать</a>
+            <a href="{% url 'borrow_delete' borrow.id %}" style="color: red;">🗑️ Удалить</a>
+            <hr>
+        </div>
+    {% empty %}
+        <p>Выдачи не найдены.</p>
+    {% endfor %}
+{% endblock %}

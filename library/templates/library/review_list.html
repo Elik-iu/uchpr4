@@ -1,0 +1,25 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Отзывы{% endblock %}
+
+{% block content %}
+    <h2>Список отзывов</h2>
+    <a href="{% url 'review_create' %}">➕ Добавить отзыв</a>
+    <hr>
+    {% for review in reviews %}
+        <div>
+            <strong>{{ review.book.title }}</strong>
+            <br>Читатель: {{ review.reader.last_name }} {{ review.reader.first_name }}
+            <br>Оценка: {% for i in "12345"|make_list %}{% if forloop.counter <= review.rating %}⭐{% endif %}{% endfor %} ({{ review.rating }}/5)
+            <br>Комментарий: {{ review.comment|default:"нет комментария"|truncatewords:15 }}
+            <br>Дата: {{ review.created_at|date:"d.m.Y" }}
+            <br>
+            <a href="{% url 'review_detail' review.id %}">📖 Подробнее</a>
+            <a href="{% url 'review_update' review.id %}">✏️ Редактировать</a>
+            <a href="{% url 'review_delete' review.id %}" style="color: red;">🗑️ Удалить</a>
+            <hr>
+        </div>
+    {% empty %}
+        <p>Отзывы не найдены.</p>
+    {% endfor %}
+{% endblock %}

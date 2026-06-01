@@ -1,0 +1,62 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ book.title }}</h2>
+    
+    {% if book.cover_image %}
+        <div style="margin-bottom: 20px;">
+            <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" style="max-width: 250px; height: auto; border-radius: 5px;">
+        </div>
+    {% endif %}
+    
+    <p><strong>Автор:</strong> <a href="{% url 'author_detail' book.author.id %}">{{ book.author.name }}</a></p>
+    <p><strong>Категория:</strong> 
+        {% if book.category %}
+            <a href="{% url 'category_detail' book.category.id %}">{{ book.category.name }}</a>
+        {% else %}
+            Без категории
+        {% endif %}
+    </p>
+    <p><strong>Издательство:</strong>
+        {% if book.publisher %}
+            <a href="{% url 'publisher_detail' book.publisher.id %}">{{ book.publisher.name }}</a>
+        {% else %}
+            Не указано
+        {% endif %}
+    </p>
+    <p><strong>Год издания:</strong> {{ book.published_year|default:"не указан" }}</p>
+    <p><strong>Цена:</strong> {{ book.price }} ₽</p>
+    <p><strong>Описание:</strong> {{ book.description|default:"Нет описания" }}</p>
+    
+    {% if book.file %}
+        <p><strong>Файл книги:</strong> <a href="{{ book.file.url }}">📖 Скачать / Читать</a></p>
+    {% endif %}
+    
+    <!-- Форма добавления в корзину -->
+    {% if book.is_available and book.price %}
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Купить книгу</h5>
+                <form action="{% url 'cart:cart_add' book.id %}" method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-cart-plus me-1"></i> Добавить в корзину
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+    
+    <hr>
+    
+    {% if user.is_authenticated %}
+        <a href="{% url 'book_update' book.id %}" class="btn btn-warning">✏️ Редактировать</a>
+        <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">🗑️ Удалить</a>
+    {% endif %}
+    
+    <br><br>
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">← Назад к списку книг</a>
+{% endblock %}

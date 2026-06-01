@@ -1,0 +1,134 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Главная - Электронная библиотека{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">📚 Добро пожаловать!</h1>
+    <p class="lead">Электронная библиотека — управляйте книгами, авторами, читателями и не только</p>
+    <hr class="my-4 w-50 mx-auto">
+</div>
+
+<div class="row g-4">
+    <!-- КНИГИ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Книги</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление книг</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'book_list' %}" class="btn btn-outline-primary btn-sm">📖 Список</a>
+                <a href="{% url 'book_create' %}" class="btn btn-primary btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- АВТОРЫ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-user-edit fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Авторы</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление авторов</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'author_list' %}" class="btn btn-outline-success btn-sm">✍️ Список</a>
+                <a href="{% url 'author_create' %}" class="btn btn-success btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИИ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-tags fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Категории</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление категорий</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'category_list' %}" class="btn btn-outline-info btn-sm">🏷️ Список</a>
+                <a href="{% url 'category_create' %}" class="btn btn-info btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИЗДАТЕЛЬСТВА -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-building fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Издательства</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление издательств</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'publisher_list' %}" class="btn btn-outline-warning btn-sm">🏢 Список</a>
+                <a href="{% url 'publisher_create' %}" class="btn btn-warning btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЧИТАТЕЛИ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-secondary mb-3"></i>
+                <h5 class="card-title">Читатели</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление читателей</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'reader_list' %}" class="btn btn-outline-secondary btn-sm">👥 Список</a>
+                <a href="{% url 'reader_create' %}" class="btn btn-secondary btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВЫДАЧИ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-hand-holding-heart fa-3x text-danger mb-3"></i>
+                <h5 class="card-title">Выдачи книг</h5>
+                <p class="card-text small">Оформление, просмотр, редактирование и удаление выдач</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'borrow_list' %}" class="btn btn-outline-danger btn-sm">📋 Список</a>
+                <a href="{% url 'borrow_create' %}" class="btn btn-danger btn-sm">➕ Оформить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОТЗЫВЫ -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Отзывы</h5>
+                <p class="card-text small">Просмотр, добавление, редактирование и удаление отзывов</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 pb-3">
+                <a href="{% url 'review_list' %}" class="btn btn-outline-warning btn-sm">⭐ Список</a>
+                <a href="{% url 'review_create' %}" class="btn btn-warning btn-sm">➕ Добавить</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- АДМИНКА -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center shadow-sm bg-dark text-white">
+            <div class="card-body">
+                <i class="fas fa-user-shield fa-3x mb-3"></i>
+                <h5 class="card-title">Админ-панель</h5>
+                <p class="card-text small">Полный доступ ко всем данным через Django Admin</p>
+            </div>
+            <div class="card-footer bg-dark border-top-0 pb-3">
+                <a href="/admin/" class="btn btn-outline-light btn-sm">🔐 Войти</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

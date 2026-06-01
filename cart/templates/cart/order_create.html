@@ -1,0 +1,43 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+    <h2>Оформление заказа</h2>
+    
+    <h3>Ваши книги:</h3>
+    <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Книга</th>
+                <th>Количество</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+                <tr>
+                    <td>{{ item.book.title }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.price }} ₽</td>
+                    <td>{{ item.total_price }} ₽</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><strong>Итого:</strong></td>
+                <td><strong>{{ cart.get_total_price }} ₽</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+    
+    <h3>Данные для доставки:</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Подтвердить заказ</button>
+        <a href="{% url 'cart:cart_detail' %}">← Вернуться в корзину</a>
+    </form>
+{% endblock %}

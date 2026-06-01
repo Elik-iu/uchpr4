@@ -1,0 +1,21 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+    <h2>{{ author.name }}</h2>
+    <p><strong>Дата рождения:</strong> {{ author.birth_date|default:"не указана" }}</p>
+    <p><strong>Биография:</strong> {{ author.bio|default:"нет информации" }}</p>
+    
+    <h3>Книги автора:</h3>
+    {% for book in author.books.all %}
+        <div><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a> ({{ book.published_year|default:"год не указан" }})</div>
+    {% empty %}
+        <p>У этого автора пока нет книг.</p>
+    {% endfor %}
+    
+    <hr>
+    <a href="{% url 'author_update' author.id %}">✏️ Редактировать</a>
+    <a href="{% url 'author_delete' author.id %}" style="color: red;">🗑️ Удалить</a>
+    <br><a href="{% url 'author_list' %}">← Назад к списку авторов</a>
+{% endblock %}

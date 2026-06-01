@@ -1,0 +1,145 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">
+            <i class="fas fa-book-open me-2"></i>Электронная библиотека
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <!-- КНИГИ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-book"></i> Книги
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'book_list' %}">📖 Список книг</a></li>
+                        {% if perms.library.add_book %}
+                            <li><a class="dropdown-item" href="{% url 'book_create' %}">➕ Добавить книгу</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- АВТОРЫ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user"></i> Авторы
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'author_list' %}">✍️ Список авторов</a></li>
+                        {% if perms.library.add_author %}
+                            <li><a class="dropdown-item" href="{% url 'author_create' %}">➕ Добавить автора</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- КАТЕГОРИИ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-tag"></i> Категории
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'category_list' %}">🏷️ Список категорий</a></li>
+                        {% if perms.library.add_category %}
+                            <li><a class="dropdown-item" href="{% url 'category_create' %}">➕ Добавить категорию</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- ИЗДАТЕЛЬСТВА -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-building"></i> Издательства
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'publisher_list' %}">🏢 Список издательств</a></li>
+                        {% if perms.library.add_publisher %}
+                            <li><a class="dropdown-item" href="{% url 'publisher_create' %}">➕ Добавить издательство</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- ЧИТАТЕЛИ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-users"></i> Читатели
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'reader_list' %}">👥 Список читателей</a></li>
+                        {% if perms.library.add_reader %}
+                            <li><a class="dropdown-item" href="{% url 'reader_create' %}">➕ Добавить читателя</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- ВЫДАЧИ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-hand-holding-heart"></i> Выдачи
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'borrow_list' %}">📋 Список выдач</a></li>
+                        {% if perms.library.add_borrowrecord %}
+                            <li><a class="dropdown-item" href="{% url 'borrow_create' %}">➕ Оформить выдачу</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- ОТЗЫВЫ -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-star"></i> Отзывы
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'review_list' %}">⭐ Список отзывов</a></li>
+                        {% if perms.library.add_review %}
+                            <li><a class="dropdown-item" href="{% url 'review_create' %}">➕ Добавить отзыв</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                <!-- КОРЗИНА -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart:cart_detail' %}">
+                        <i class="fas fa-shopping-cart"></i> Корзина
+                    </a>
+                </li>
+
+                <!-- АДМИНКА (только для суперпользователя) -->
+                {% if user.is_superuser %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </a>
+                    </li>
+                {% endif %}
+
+                <!-- ПРОФИЛЬ/ВХОД -->
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'cart:order_list' %}">📦 Мои заказы</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">🚪 Выйти</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light rounded-pill px-3 ms-2" href="{% url 'login' %}">
+                            <i class="fas fa-sign-in-alt"></i> Войти
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary rounded-pill px-3 ms-2" href="{% url 'register' %}">
+                            <i class="fas fa-user-plus"></i> Регистрация
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

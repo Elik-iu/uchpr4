@@ -1,0 +1,35 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+    <h2>Мои заказы</h2>
+    
+    {% if orders %}
+        <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>№ заказа</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.created_at|date:"d.m.Y" }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>{{ order.total_price }} ₽</td>
+                        <td><a href="{% url 'cart:order_detail' order.id %}">Детали</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>У вас пока нет заказов.</p>
+        <a href="{% url 'book_list' %}">Начать покупки</a>
+    {% endif %}
+{% endblock %}

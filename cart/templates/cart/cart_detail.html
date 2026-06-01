@@ -1,0 +1,50 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+    <h2>Ваша корзина</h2>
+    
+    {% if cart|length == 0 %}
+        <p>Корзина пуста. <a href="{% url 'book_list' %}">Перейти к книгам</a></p>
+    {% else %}
+        <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>Книга</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                    <tr>
+                        <td>{{ item.book.title }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.price }} ₽</td>
+                        <td>{{ item.total_price }} ₽</td>
+                        <td>
+                            <form action="{% url 'cart:cart_remove' item.book.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">🗑️ Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>Итого:</strong></td>
+                    <td colspan="2"><strong>{{ cart.get_total_price }} ₽</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <div style="margin-top: 20px;">
+            <a href="{% url 'book_list' %}">← Продолжить покупки</a>
+            <a href="{% url 'cart:order_create' %}" style="margin-left: 20px;">✅ Оформить заказ</a>
+        </div>
+    {% endif %}
+{% endblock %}

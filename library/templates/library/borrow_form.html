@@ -1,0 +1,60 @@
+{% extends 'library/base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактировать выдачу{% else %}Оформить выдачу{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h3 class="h4 mb-0">
+                    <i class="fas fa-hand-holding-heart me-2"></i>
+                    {% if form.instance.pk %}Редактирование выдачи{% else %}Выдача книги{% endif %}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Поле КНИГА -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-book text-danger me-1"></i> Книга
+                        </label>
+                        {{ form.book }}
+                    </div>
+
+                    <!-- Поле ЧИТАТЕЛЬ -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-user text-danger me-1"></i> Читатель
+                        </label>
+                        {{ form.user }}
+                    </div>
+
+                    <!-- Поле СРОК ВОЗВРАТА -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-calendar-alt text-danger me-1"></i> Срок возврата
+                        </label>
+                        {{ form.due_date }}
+                        <small class="text-muted">Книгу нужно вернуть до этой даты</small>
+                    </div>
+
+                    <hr>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'borrow_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i> Отмена
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i> Сохранить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

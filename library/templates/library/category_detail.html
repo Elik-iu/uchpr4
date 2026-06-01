@@ -1,0 +1,20 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+    <h2>{{ category.name }}</h2>
+    <p><strong>Описание:</strong> {{ category.description|default:"нет описания" }}</p>
+    
+    <h3>Книги в этой категории:</h3>
+    {% for book in category.books.all %}
+        <div><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a> — {{ book.author.name }}</div>
+    {% empty %}
+        <p>В этой категории пока нет книг.</p>
+    {% endfor %}
+    
+    <hr>
+    <a href="{% url 'category_update' category.id %}">✏️ Редактировать</a>
+    <a href="{% url 'category_delete' category.id %}" style="color: red;">🗑️ Удалить</a>
+    <br><a href="{% url 'category_list' %}">← Назад к списку категорий</a>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ reader.user.get_full_name|default:reader.user.username }}{% endblock %}
+
+{% block content %}
+    <h2>{{ reader.user.get_full_name|default:reader.user.username }}</h2>
+    <p><strong>Email:</strong> {{ reader.user.email }}</p>
+    <p><strong>Телефон:</strong> {{ reader.phone|default:"не указан" }}</p>
+    <p><strong>Дата регистрации:</strong> {{ reader.registered_date|date:"d.m.Y" }}</p>
+    <p><strong>Статус:</strong> {% if reader.is_active %}Активен{% else %}Заблокирован{% endif %}</p>
+    
+    <h3>История выдач:</h3>
+    {% for borrow in reader.user.borrows.all %}
+        <div>
+            <a href="{% url 'book_detail' borrow.book.id %}">{{ borrow.book.title }}</a>
+            — Дата выдачи: {{ borrow.borrow_date|date:"d.m.Y" }}
+            — Срок возврата: {{ borrow.due_date|date:"d.m.Y" }}
+            {% if borrow.is_returned %}✅ Возвращена{% else %}❌ Не возвращена{% endif %}
+        </div>
+    {% empty %}
+        <p>У этого читателя пока нет выдач.</p>
+    {% endfor %}
+    
+    <hr>
+    <a href="{% url 'reader_update' reader.id %}">✏️ Редактировать</a>
+    <a href="{% url 'reader_delete' reader.id %}" style="color: red;">🗑️ Удалить</a>
+    <br><a href="{% url 'reader_list' %}">← Назад к списку читателей</a>
+{% endblock %}

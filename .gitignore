@@ -1,0 +1,29 @@
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Файлы Python
+__pycache__/
+*.pyc
+*.pyo
+
+# База данных (если SQLite)
+*.sqlite3
+
+# Файлы с секретами
+.env
+
+# Загруженные медиафайлы
+media/
+
+# Настройки IDE
+.vscode/
+.idea/
+*.iml
+
+# Файлы Django
+db.sqlite3
+
+

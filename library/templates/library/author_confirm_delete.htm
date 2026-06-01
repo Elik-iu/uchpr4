@@ -1,0 +1,14 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Удаление автора{% endblock %}
+
+{% block content %}
+    <h2>Удаление автора "{{ author.name }}"</h2>
+    <p>Вы уверены, что хотите удалить этого автора?</p>
+    <p style="color: red;">Внимание! Все книги этого автора также будут удалены!</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Да, удалить</button>
+        <a href="{% url 'author_list' %}">Отмена</a>
+    </form>
+{% endblock %}

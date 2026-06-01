@@ -1,0 +1,22 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Категории{% endblock %}
+
+{% block content %}
+    <h2>Список категорий</h2>
+    <a href="{% url 'category_create' %}">➕ Добавить категорию</a>
+    <hr>
+    {% for category in categories %}
+        <div>
+            <strong>{{ category.name }}</strong>
+            <br>{{ category.description|default:"нет описания"|truncatewords:20 }}
+            <br>
+            <a href="{% url 'category_detail' category.id %}">📖 Подробнее</a>
+            <a href="{% url 'category_update' category.id %}">✏️ Редактировать</a>
+            <a href="{% url 'category_delete' category.id %}" style="color: red;">🗑️ Удалить</a>
+            <hr>
+        </div>
+    {% empty %}
+        <p>Категории не найдены.</p>
+    {% endfor %}
+{% endblock %}

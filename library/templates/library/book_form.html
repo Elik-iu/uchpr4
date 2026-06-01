@@ -1,0 +1,108 @@
+{% extends 'library/base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактировать книгу{% else %}Добавить книгу{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="h4 mb-0">
+                    <i class="fas fa-book me-2"></i>
+                    {% if form.instance.pk %}Редактирование книги{% else %}Новая книга{% endif %}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-heading text-primary me-1"></i> Название
+                            </label>
+                            {{ form.title }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user text-primary me-1"></i> Автор
+                            </label>
+                            {{ form.author }}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-tag text-primary me-1"></i> Категория
+                            </label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-building text-primary me-1"></i> Издательство
+                            </label>
+                            {{ form.publisher }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-align-left text-primary me-1"></i> Описание
+                        </label>
+                        {{ form.description }}
+                        <small class="text-muted">Краткое описание содержания книги</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-calendar text-primary me-1"></i> Год издания
+                            </label>
+                            {{ form.published_year }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-ruble-sign text-primary me-1"></i> Цена
+                            </label>
+                            {{ form.price }}
+                            <small class="text-muted">В рублях</small>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-file-pdf text-primary me-1"></i> Файл книги
+                            </label>
+                            {{ form.file }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-image text-primary me-1"></i> Обложка
+                            </label>
+                            {{ form.cover_image }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form.is_available }}
+                        <label class="form-check-label fw-bold">
+                            <i class="fas fa-check-circle text-success me-1"></i> Доступна для чтения
+                        </label>
+                    </div>
+
+                    <hr>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i> Отмена
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i> Сохранить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
